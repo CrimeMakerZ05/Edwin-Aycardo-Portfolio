@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Edwin Aycardo — IT Support Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #070d1a;
+    --surface: #0d1829;
+    --surface2: #111f35;
+    --surface3: #162742;
+    --accent: #00d4ff;
+    --accent2: #0af5a0;
+    --text: #e2eaf5;
+    --muted: #91a3bf;
+    --border: rgba(0,212,255,0.15);
+    --glow: 0 0 24px rgba(0,212,255,0.25);
+    --shadow: 0 18px 50px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(circle at top, rgba(0,212,255,0.08), transparent 30%), var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(7,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem; color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  section { position: relative; z-index: 1; }
+  .section-inner {
+    max-width: 1120px; margin: 0 auto; padding: 6rem 3rem;
+  }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; color: var(--accent2);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+  }
+  .section-title span { color: var(--accent); }
+  .section-copy {
+    color: var(--muted); max-width: 680px; line-height: 1.7; margin-bottom: 2.5rem;
+  }
+
+  #hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+  }
+  .hero-shell {
+    max-width: 1120px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;
+  }
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem; color: var(--accent2);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.15s forwards;
+  }
+  h1 {
+    font-size: clamp(3.2rem, 7vw, 6.6rem);
+    font-weight: 800; line-height: 0.95;
+    letter-spacing: -0.04em;
+    opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
+  }
+  h1 span { color: var(--accent); }
+  .hero-subtitle {
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: var(--muted); max-width: 620px; line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.7s 0.45s forwards;
+  }
+  .hero-cta {
+    margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.4rem; border-radius: 10px;
+    font-size: 0.88rem; font-weight: 700; letter-spacing: 0.05em;
+    text-decoration: none; transition: all 0.25s ease; border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--bg);
+    box-shadow: 0 0 20px rgba(0,212,255,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0,212,255,0.55); }
+  .btn-outline {
+    color: var(--accent); border-color: var(--accent); background: rgba(0,212,255,0.04);
+  }
+  .btn-outline:hover { transform: translateY(-2px); background: rgba(0,212,255,0.1); }
+
+  .hero-stats {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.75s forwards;
+  }
+  .stat-item {
+    min-width: 160px; padding: 1rem 1.1rem; background: rgba(13,24,41,0.85);
+    border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label {
+    margin-top: 0.2rem; font-size: 0.76rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+
+  .hero-panel {
+    background: linear-gradient(180deg, rgba(17,31,53,0.95), rgba(13,24,41,0.95));
+    border: 1px solid var(--border); border-radius: 22px; padding: 1.5rem;
+    box-shadow: var(--shadow); opacity: 0; animation: fadeUp 0.7s 0.9s forwards;
+  }
+  .hero-panel-title {
+    font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--accent2);
+    text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 1rem;
+  }
+  .hero-panel-card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.2rem; margin-bottom: 1rem;
+  }
+  .hero-panel-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+  .hero-panel-card p { color: var(--muted); line-height: 1.6; font-size: 0.9rem; }
+  .pill-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.9rem; }
+  .pill {
+    padding: 0.45rem 0.7rem; border-radius: 999px;
+    font-size: 0.75rem; border: 1px solid var(--border); color: var(--text);
+    background: rgba(0,212,255,0.06);
+  }
+
+  #about { background: rgba(13,24,41,0.78); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start;
+  }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; }
+  .about-text strong { color: var(--text); }
+  .contact-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 18px; padding: 1.5rem; box-shadow: var(--shadow);
+  }
+  .contact-title { font-weight: 800; margin-bottom: 1rem; }
+  .contact-list { display: flex; flex-direction: column; gap: 0.9rem; }
+  .contact-item {
+    display: flex; gap: 0.8rem; align-items: flex-start; color: var(--muted); font-size: 0.92rem;
+  }
+  .contact-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(0,212,255,0.08); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-item a { color: var(--accent); text-decoration: none; }
+
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 1.4rem; position: relative; overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease;
+  }
+  .skill-card:hover, .result-card:hover, .highlight-card:hover, .focus-card:hover {
+    transform: translateY(-4px); box-shadow: var(--glow); border-color: rgba(0,212,255,0.35);
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card-title {
+    font-family: 'Space Mono', monospace; font-size: 0.74rem; color: var(--accent2);
+    text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .skill-tag {
+    padding: 0.4rem 0.7rem; border-radius: 999px;
+    font-size: 0.78rem; background: var(--surface2); border: 1px solid var(--border);
+  }
+
+  #experience { background: rgba(13,24,41,0.78); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 14px; top: 10px; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item {
+    padding-left: 3.2rem; position: relative; margin-bottom: 2.2rem;
+    opacity: 0; transform: translateX(-20px); transition: all 0.5s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: 0; top: 4px; width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center;
+    color: var(--accent); background: var(--bg); box-shadow: 0 0 16px rgba(0,212,255,0.25);
+  }
+  .job-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.3rem;
+  }
+  .job-top {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem;
+  }
+  .job-title { font-size: 1.12rem; font-weight: 800; }
+  .job-company {
+    font-family: 'Space Mono', monospace; color: var(--accent); font-size: 0.82rem; margin-top: 0.2rem;
+  }
+  .job-period {
+    align-self: flex-start; padding: 0.35rem 0.8rem; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface2);
+    font-family: 'Space Mono', monospace; color: var(--muted); font-size: 0.72rem;
+  }
+  .job-duties { display: grid; gap: 0.55rem; }
+  .job-duty {
+    display: flex; gap: 0.7rem; color: var(--muted); line-height: 1.6; font-size: 0.9rem;
+  }
+  .job-duty::before { content: '▸'; color: var(--accent2); }
+
+  .focus-grid, .highlights-grid, .results-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem;
+  }
+  .focus-card, .highlight-card, .result-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 1.3rem; transition: all 0.25s ease; box-shadow: var(--shadow);
+  }
+  .focus-card h3, .highlight-card h3, .result-card h3 { margin-bottom: 0.5rem; }
+  .focus-card p, .highlight-card p, .result-card p { color: var(--muted); line-height: 1.65; font-size: 0.92rem; }
+  .mini-label {
+    display: inline-block; margin-bottom: 0.7rem; padding: 0.35rem 0.7rem; border-radius: 999px;
+    font-size: 0.72rem; font-family: 'Space Mono', monospace; color: var(--accent2);
+    border: 1px solid var(--border); background: rgba(10,245,160,0.06);
+  }
+
+  .result-card { cursor: pointer; }
+  .result-preview {
+    aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; margin-bottom: 1rem;
+    border: 1px solid var(--border); background: var(--surface2);
+  }
+  .result-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .score-line {
+    display: flex; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin: 0.8rem 0;
+    font-size: 0.84rem; color: var(--text);
+  }
+  .progress-wrap { display: grid; gap: 0.6rem; margin-top: 1rem; }
+  .progress-item { display: grid; gap: 0.3rem; }
+  .progress-label {
+    display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted);
+  }
+  .progress-bar {
+    height: 10px; border-radius: 999px; background: var(--surface2); overflow: hidden; border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 1.2s ease;
+  }
+
+  #proof { background: rgba(13,24,41,0.78); }
+
+  #cta .cta-box {
+    background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(10,245,160,0.08));
+    border: 1px solid var(--border); border-radius: 24px; padding: 2rem; box-shadow: var(--shadow);
+    display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+  }
+  #cta p { color: var(--muted); max-width: 720px; line-height: 1.7; }
+
+  footer {
+    position: relative; z-index: 1; border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem; text-align: center; color: var(--muted);
+    font-size: 0.8rem; font-family: 'Space Mono', monospace;
+  }
+
+  #image-modal {
+    position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center;
+    background: rgba(2,6,12,0.92); padding: 2rem;
+  }
+  #image-modal.open { display: flex; }
+  .modal-box {
+    position: relative; width: min(1100px, 100%); max-height: 92vh;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 1rem; box-shadow: var(--shadow);
+  }
+  .modal-close {
+    position: absolute; right: 1rem; top: 1rem; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: white; cursor: pointer;
+    font-size: 1.25rem;
+  }
+  .modal-image-wrap {
+    overflow: auto; max-height: calc(92vh - 2rem); border-radius: 14px;
+  }
+  .modal-image-wrap img { width: 100%; height: auto; }
+
+  #chat-toggle {
+    position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 210;
+    width: 62px; height: 62px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--accent); color: var(--bg); font-size: 1.5rem; box-shadow: 0 0 30px rgba(0,212,255,0.45);
+  }
+  #chat-panel {
+    position: fixed; right: 1.4rem; bottom: 5.9rem; z-index: 210;
+    width: min(390px, calc(100vw - 1.5rem)); max-height: 72vh; display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    box-shadow: var(--shadow); opacity: 0; transform: translateY(20px) scale(0.96); pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  #chat-panel.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .chat-header {
+    display: flex; align-items: center; gap: 0.85rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--border);
+  }
+  .chat-avatar {
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+  .chat-header-name { font-weight: 800; }
+  .chat-header-status {
+    color: var(--accent2); font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.04em;
+  }
+  .chat-close { margin-left: auto; background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+  .chat-messages {
+    padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; min-height: 280px;
+  }
+  .msg {
+    max-width: 85%; padding: 0.8rem 0.95rem; border-radius: 14px; line-height: 1.55; font-size: 0.88rem;
+  }
+  .msg.bot { align-self: flex-start; background: var(--surface2); border: 1px solid var(--border); }
+  .msg.user { align-self: flex-end; background: var(--accent); color: var(--bg); font-weight: 700; }
+  .chat-suggestions {
+    padding: 0 1rem 0.8rem; display: flex; gap: 0.45rem; flex-wrap: wrap;
+  }
+  .suggestion-btn {
+    border: 1px solid var(--border); background: var(--surface2); color: var(--muted); cursor: pointer;
+    border-radius: 999px; padding: 0.45rem 0.7rem; font-size: 0.73rem; font-weight: 700;
+  }
+  .chat-input-row {
+    display: flex; gap: 0.6rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border);
+  }
+  #chat-input {
+    flex: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text); padding: 0.8rem 0.9rem; outline: none;
+  }
+  #chat-send {
+    width: 42px; border: none; border-radius: 10px; cursor: pointer; background: var(--accent); color: var(--bg); font-weight: 800;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 920px) {
+    .hero-shell, .about-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.2rem 3rem; }
+    .section-inner { padding: 4.5rem 1.2rem; }
+    .hero-stats { gap: 0.8rem; }
+    .stat-item { min-width: calc(50% - 0.5rem); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">EA_PORTFOLIO.exe</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#proof">Highlights</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-shell">
+    <div>
+      <p class="hero-tag">// IT Support Specialist · Helpdesk · MSP · BPO</p>
+      <h1>Edwin<br><span>Aycardo</span></h1>
+      <p class="hero-subtitle">
+        10+ years of hands-on support across MSP and BPO environments, helping teams stay productive through fast troubleshooting, reliable user support, secure access management, and continuous process improvement.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#experience">View Experience</a>
+        <a class="btn btn-outline" href="#results">See Test Results</a>
+        <a class="btn btn-outline" href="mailto:aycardoediwn@gmail.com">Email Edwin</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num" data-count="10">0+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="5">0</div>
+          <div class="stat-label">Companies Served</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-count="12">0+</div>
+          <div class="stat-label">Platforms & Tools</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-panel-title">Quick Recruiter Snapshot</div>
+      <div class="hero-panel-card">
+        <h3>Best fit roles</h3>
+        <p>IT Helpdesk, IT Support Specialist, Service Desk, Technical Support, and Assistant Manager support-focused roles.</p>
+        <div class="pill-row">
+          <span class="pill">Microsoft 365</span>
+          <span class="pill">Google Workspace</span>
+          <span class="pill">VPN Support</span>
+          <span class="pill">Ticketing</span>
+          <span class="pill">On-Call Support</span>
+        </div>
+      </div>
+      <div class="hero-panel-card">
+        <h3>Professional strengths</h3>
+        <p>Root cause troubleshooting, remote user support, onboarding assistance, documentation, account access, customer-facing communication, and <strong>on-call support during off-hours for critical issues</strong>.</p></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <p class="section-tag">// 01 — About</p>
+    <h2 class="section-title">Who I <span>Am</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm an <strong>IT Support Specialist</strong> with over a decade of experience in BPO and MSP environments. I support end users, troubleshoot technical issues, manage access and productivity tools, and help teams work smoothly in remote and hybrid setups.</p>
+        <p>My background includes <strong>Microsoft 365, Google Workspace, VPN administration, ticketing systems, identity and access tools, email security,</strong> and onboarding support. I am comfortable handling both day-to-day support requests and recurring issues that need long-term fixes.</p>
+        <p>I focus on more than just closing tickets. I work to understand the <strong>root cause</strong>, reduce repeat issues, improve user experience, and protect business operations from avoidable downtime.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-title">Contact Details</div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><strong>Location</strong><br>San Mateo, Philippines</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><strong>Email</strong><br><a href="mailto:aycardoediwn@gmail.com">aycardoediwn@gmail.com</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><strong>Phone</strong><br>09109734839 / 09945652441</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🔗</div>
+            <div><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/edwin-aycardo-824526b2/" target="_blank">View Profile</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-tag">// 02 — Skills</p>
+    <h2 class="section-title">Technical <span>Arsenal</span></h2>
+    <p class="section-copy">A recruiter-friendly view of the tools and platforms I use to support users, secure access, and keep daily operations running.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">☁ Cloud & Productivity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft 365</span><span class="skill-tag">Entra ID</span><span class="skill-tag">Exchange</span><span class="skill-tag">SharePoint</span><span class="skill-tag">Google Workspace</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">🛡 Email Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Mimecast</span><span class="skill-tag">Filtering</span><span class="skill-tag">Archiving</span><span class="skill-tag">Threat Protection</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">🔐 VPN Technologies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">GlobalProtect</span><span class="skill-tag">Cisco AnyConnect</span><span class="skill-tag">Pulse Secure</span><span class="skill-tag">Zscaler</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">🖥 Support & Documentation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">RMM Platforms</span><span class="skill-tag">PSA Tools</span><span class="skill-tag">Hudu</span><span class="skill-tag">Remote Troubleshooting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">🔑 Identity & Access</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LastPass</span><span class="skill-tag">Duo</span><span class="skill-tag">User Access</span><span class="skill-tag">Onboarding</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">🎫 Ticketing Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ServiceNow</span><span class="skill-tag">ConnectWise</span><span class="skill-tag">Zendesk</span><span class="skill-tag">Freshservice</span><span class="skill-tag">Jitbit</span><span class="skill-tag">Jira</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-card-title">🖥 Remote Support Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Remote Desktop</span><span class="skill-tag">AnyDesk</span><span class="skill-tag">TeamViewer</span><span class="skill-tag">RDP</span><span class="skill-tag">Remote Access Tools</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="msp">
+  <div class="section-inner">
+    <p class="section-tag">// MSP — Experience</p>
+    <h2 class="section-title">Managed Service Provider <span>Experience</span></h2>
+    <p class="section-copy">Hands-on experience supporting multiple clients, handling escalations, and maintaining service reliability in MSP environments.</p>
+
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="mini-label">Multi-Client Support</span>
+        <h3>Handled diverse environments</h3>
+        <p>Supported multiple clients across different systems, ensuring consistent service delivery and adapting quickly to different infrastructures.</p>
+      </div>
+      <div class="focus-card">
+        <span class="mini-label">Escalation</span>
+        <h3>Senior-level issue handling</h3>
+        <p>Acted as escalation point for complex technical issues, including outages, access problems, and critical incidents.</p>
+      </div>
+      <div class="focus-card">
+        <span class="mini-label">Operations</span>
+        <h3>End-to-end support coverage</h3>
+        <p>Handled ticketing, monitoring, asset management, vendor coordination, and on-call responsibilities.</p>
+      </div>
+      <div class="focus-card">
+        <span class="mini-label">Reliability</span>
+        <h3>Business continuity focus</h3>
+        <p>Ensured uptime and quick recovery during incidents through proactive monitoring and fast response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="section-inner">
+    <p class="section-tag">// 03 — Value</p>
+    <h2 class="section-title">What I Bring to a <span>Team</span></h2>
+    <div class="focus-grid">
+      <div class="focus-card">
+        <span class="mini-label">Operations</span>
+        <h3>Reliable day-to-day support</h3>
+        <p>I help teams stay productive by resolving technical issues quickly, clearly communicating with users, and keeping requests moving through proper support channels.</p>
+      </div>
+      <div class="focus-card">
+        <span class="mini-label">Improvement</span>
+        <h3>Root cause mindset</h3>
+        <p>I look beyond surface-level fixes and work to reduce recurring issues, improve workflows, and support more stable operations.</p>
+      </div>
+      <div class="focus-card">
+        <span class="mini-label">People</span>
+        <h3>Strong user communication</h3>
+        <p>My background in BPO and technical support helps me explain issues in a calm, simple, and professional way that users can understand.</p>
+      </div>
+      <div class="focus-card">
+        <span class="mini-label">Remote Work</span>
+        <h3>Comfortable in distributed teams</h3>
+        <p>I have experience supporting remote users, managing access, assisting onboarding, and working independently with minimal supervision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-tag">// 04 — Experience</p>
+    <h2 class="section-title">Work <span>History</span></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">▸</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">IT Support Specialist</div>
+              <div class="job-company">Status Pros</div>
+            </div>
+            <div class="job-period">2025 — Present</div>
+          </div>
+          <div class="job-duties">
+            <div class="job-duty">Provide technical support for Microsoft 365 and Google Workspace environments.</div>
+            <div class="job-duty">Manage email security using Mimecast for filtering, archiving, and threat protection.</div>
+            <div class="job-duty">Support VPN tools including GlobalProtect, Cisco AnyConnect, Pulse Secure, and Zscaler.</div>
+            <div class="job-duty">Handle identity and access support using LastPass and Duo.</div>
+            <div class="job-duty">Use RMM and documentation platforms to monitor systems and support recurring issue resolution.</div>
+            <div class="job-duty"><strong>Provide on-call support during off-hours to handle critical incidents and ensure business continuity.</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">▸</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">Senior Remote IT Specialist</div>
+              <div class="job-company">Petsure</div>
+            </div>
+            <div class="job-period">2024</div>
+          </div>
+          <div class="job-duties">
+            <div class="job-duty">Provided technical assistance and troubleshooting to end users.</div>
+            <div class="job-duty">Managed ticket requests and monitored resolution progress.</div>
+            <div class="job-duty">Supported VPN connections and remote desktop access for distributed teams.</div>
+            <div class="job-duty"><strong>Handled on-call responsibilities for urgent remote support issues outside business hours.</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">▸</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">Senior IT Helpdesk</div>
+              <div class="job-company">Fusion BPO Services</div>
+            </div>
+            <div class="job-period">Jun 2023 — Dec 2023</div>
+          </div>
+          <div class="job-duties">
+            <div class="job-duty">Handled escalated IT tickets from clients.</div>
+            <div class="job-duty">Assisted with app integrations and email account management.</div>
+            <div class="job-duty">Supported RMM monitoring and remote troubleshooting.</div>
+            <div class="job-duty">Managed IT assets including tracking, deployment, and maintenance of equipment.</div>
+            <div class="job-duty">Monitored physical servers to ensure uptime and performance.</div>
+            <div class="job-duty">Coordinated with vendors for hardware, support services, and issue resolution.</div>
+            <div class="job-duty"><strong>Acted as escalation point and on-call support for after-hours incidents.</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">▸</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">IT Helpdesk Analyst</div>
+              <div class="job-company">TeleTech (TTEC)</div>
+            </div>
+            <div class="job-period">2017 — 2023</div>
+          </div>
+          <div class="job-duties">
+            <div class="job-duty">Handled IT helpdesk support focusing on outage management and incident handling.</div>
+            <div class="job-duty">Performed troubleshooting and provided end-user technical support in high-volume environments.</div>
+            <div class="job-duty">Responded to service disruptions, ensuring quick resolution and minimal downtime.</div>
+            <div class="job-duty">Maintained accurate ticketing, incident logs, and documentation.</div>
+            <div class="job-duty"><strong>Performed change management processes including planning, coordination, and implementation of system changes with minimal disruption.</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">▸</div>
+        <div class="job-card">
+          <div class="job-top">
+            <div>
+              <div class="job-title">IT Support / Helpdesk</div>
+              <div class="job-company">Sitel</div>
+            </div>
+            <div class="job-period">2012 — 2016</div>
+          </div>
+          <div class="job-duties">
+            <div class="job-duty">Resolved hardware, software, and network-related issues.</div>
+            <div class="job-duty">Assisted with onboarding and training for new hires.</div>
+            <div class="job-duty">Supported internal systems and daily business operations.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="section-inner">
+    <p class="section-tag">// 05 — Test Results</p>
+    <h2 class="section-title">Assessment <span>Results</span></h2>
+    <p class="section-copy">These results strengthen my portfolio by showing advanced English proficiency and strong creative problem-solving ability — both valuable in support, coordination, and user-facing technical roles.</p>
+
+    <div class="results-grid">
+      <article class="result-card" onclick="openModal('EFset.png', 'EF SET English Test')">
+        <div class="result-preview"><img src="EFset.png" alt="EF SET result screenshot"></div>
+        <span class="mini-label">English Proficiency</span>
+        <h3>EF SET — C1/C2 Advanced</h3>
+        <div class="score-line"><span>Overall Score</span><strong>90 / 100</strong></div>
+        <p>Strong overall English performance with advanced listening and solid reading comprehension for professional communication.</p>
+        <div class="progress-wrap">
+          <div class="progress-item">
+            <div class="progress-label"><span>Reading</span><span>80</span></div>
+            <div class="progress-bar"><div class="progress-fill" data-width="80"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Listening</span><span>100</span></div>
+            <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="result-card" onclick="openModal('CREATIVE PROBLEM SOLVING TEST.png', 'Creative Problem-Solving Test')">
+        <div class="result-preview"><img src="CREATIVE PROBLEM SOLVING TEST.png" alt="Creative problem solving test result screenshot"></div>
+        <span class="mini-label">Problem Solving</span>
+        <h3>Creative Problem-Solving Test</h3>
+        <div class="score-line"><span>Overall Score</span><strong>95 / 100</strong></div>
+        <p>Demonstrates strong creativity and flexible thinking, useful for troubleshooting, adapting to new tools, and finding practical solutions.</p>
+        <div class="progress-wrap">
+          <div class="progress-item">
+            <div class="progress-label"><span>Creativity Band</span><span>Highly Creative</span></div>
+            <div class="progress-bar"><div class="progress-fill" data-width="95"></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="section-inner">
+    <p class="section-tag">// 06 — Highlights</p>
+    <h2 class="section-title">Additional <span>Strengths</span></h2>
+    <div class="highlights-grid">
+      <div class="highlight-card">
+        <span class="mini-label">Environment</span>
+        <h3>BPO and MSP experience</h3>
+        <p>Strong background in fast-paced support environments where responsiveness, professionalism, and process discipline matter.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="mini-label">Collaboration</span>
+        <h3>Remote-ready work style</h3>
+        <p>Comfortable working independently while staying aligned with distributed teams, users, and internal support processes.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="mini-label">Training</span>
+        <h3>Onboarding support</h3>
+        <p>Experienced in assisting new hires, explaining procedures clearly, and helping team members get productive faster.</p>
+      </div>
+      <div class="highlight-card">
+        <span class="mini-label">Growth</span>
+        <h3>Continuous upskilling</h3>
+        <p>Always open to learning new tools, workflows, and technologies that improve service quality and support outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="section-inner">
+    <p class="section-tag">// 07 — Contact</p>
+    <div class="cta-box">
+      <div>
+        <h2 class="section-title" style="margin-bottom:0.7rem;">Interested in working <span>together?</span></h2>
+        <p>I’m open to opportunities where I can contribute strong technical support, dependable user assistance, and a problem-solving mindset to your team.</p>
+      </div>
+      <div class="hero-cta" style="margin-top:0;">
+        <a class="btn btn-primary" href="mailto:aycardoediwn@gmail.com">Email Edwin</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/edwin-aycardo-824526b2/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="image-modal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-image-wrap">
+      <img id="modal-img" alt="Expanded test result image">
+    </div>
+  </div>
+</div>
+
+<button id="chat-toggle" onclick="toggleChat()">💬</button>
+<div id="chat-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <div class="chat-header-name">Edwin's Portfolio Guide</div>
+      <div class="chat-header-status">Interactive recruiter Q&A</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">Hi! Ask me about Edwin’s experience, tools, strengths, or test results.</div>
+  </div>
+  <div class="chat-suggestions" id="chat-suggestions">
+    <button class="suggestion-btn" onclick="sendSuggestion('What tools does Edwin know?')">Tools</button>
+    <button class="suggestion-btn" onclick="sendSuggestion('What are Edwin’s strongest skills?')">Top strengths</button>
+    <button class="suggestion-btn" onclick="sendSuggestion('Tell me about his test results.')">Test results</button>
+    <button class="suggestion-btn" onclick="sendSuggestion('Is he fit for remote work?')">Remote fit</button>
+  </div>
+  <div class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Ask something about Edwin..." maxlength="300" onkeydown="if(event.key==='Enter'){sendMessage();}">
+    <button id="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<footer>
+  © 2025 Edwin Aycardo · IT Support Specialist · San Mateo, Philippines
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 120;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), index * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.timeline-item').forEach(item => timelineObserver.observe(item));
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = Number(el.dataset.count || 0);
+      const hasPlus = el.textContent.includes('+') || el.dataset.plus === 'true';
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 35));
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = current + (el.textContent.includes('+') || target === 10 || target === 12 ? '+' : '');
+      }, 35);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.65 });
+  document.querySelectorAll('.stat-num').forEach(el => counterObserver.observe(el));
+
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.width = entry.target.dataset.width + '%';
+        progressObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.progress-fill').forEach(bar => progressObserver.observe(bar));
+
+  function openModal(src, label) {
+    const modal = document.getElementById('image-modal');
+    const img = document.getElementById('modal-img');
+    img.src = src;
+    img.alt = label;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('image-modal');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('image-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'image-modal') closeModal();
+  });
+
+  const chatData = {
+    tools: 'Edwin works with Microsoft 365, Entra ID, Exchange, SharePoint, Google Workspace, Mimecast, GlobalProtect, Cisco AnyConnect, Pulse Secure, Zscaler, LastPass, Duo, Zendesk, Freshservice, Jitbit, Jira, RMM tools, and Hudu.',
+    strengths: 'His strongest skills are technical troubleshooting, remote support, ticket handling, user communication, onboarding assistance, access support, and finding root causes to reduce repeat issues.',
+    results: 'Edwin scored 90/100 on the EF SET, placing him at C1/C2 Advanced, and 95/100 on a Creative Problem-Solving test, rated Highly Creative. These results support strong communication and troubleshooting ability.',
+    remote: 'Yes. Edwin has experience supporting remote and distributed teams through VPN tools, remote troubleshooting, access support, and independent work in BPO and MSP environments.',
+    experience: 'Edwin has more than 10 years of experience across Sitel, TeleTech, Fusion BPO Services, Petsure, and Status Pros in technical support and helpdesk-related roles.',
+    default: 'Edwin is an IT Support Specialist with 10+ years of experience in BPO and MSP environments. You can ask about his tools, work history, strengths, remote work readiness, or test results.'
+  };
+
+  let chatOpen = false;
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chat-panel').classList.toggle('open', chatOpen);
+  }
+
+  function addMessage(text, role) {
+    const box = document.getElementById('chat-messages');
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + role;
+    msg.textContent = text;
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function getReply(input) {
+    const q = input.toLowerCase();
+    if (q.includes('tool') || q.includes('platform') || q.includes('software')) return chatData.tools;
+    if (q.includes('strong') || q.includes('skill') || q.includes('best at')) return chatData.strengths;
+    if (q.includes('test') || q.includes('score') || q.includes('ef set') || q.includes('creative')) return chatData.results;
+    if (q.includes('remote') || q.includes('work from home')) return chatData.remote;
+    if (q.includes('experience') || q.includes('years') || q.includes('background')) return chatData.experience;
+    if (q.includes('contact') || q.includes('email') || q.includes('linkedin')) return 'You can reach Edwin at aycardoediwn@gmail.com or through his LinkedIn profile shown in the portfolio.';
+    return chatData.default;
+  }
+
+  function sendSuggestion(text) {
+    addMessage(text, 'user');
+    setTimeout(() => addMessage(getReply(text), 'bot'), 250);
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage(text, 'user');
+    input.value = '';
+    setTimeout(() => addMessage(getReply(text), 'bot'), 250);
+  }
+</script>
+</body>
+</html>
